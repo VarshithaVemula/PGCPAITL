@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PGCPAITL – Online Application Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --primary: #004c97;    /* JNTU-style blue */
+      --primary-light: #e6f0fb;
+      --accent: #f0a500;
+      --border: #d0d7e2;
+      --bg: #f5f7fb;
+      --text: #222;
+      --muted: #666;
+      --error: #c0392b;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 20px auto 40px;
+      padding: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      padding: 24px 24px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    header h2 {
+      font-size: 1.2rem;
+      margin: 4px 0 0;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .info-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--primary-light);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .info-item {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+    }
+
+    .info-value {
+      color: var(--text);
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .steps li {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+    }
+
+    .steps li span {
+      display: block;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.75rem;
+    }
+
+    .steps li.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .steps li.active span {
+      color: #fff;
+    }
+
+    form {
+      margin-top: 8px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 16px 4px;
+      margin-bottom: 18px;
+    }
+
+    legend {
+      padding: 0 8px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 18px;
+      margin-bottom: 8px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.9rem;
+    }
+
+    label {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    label span.required {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0, 76, 151, 0.12);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .inline label {
+      font-weight: 400;
+    }
+
+    .checkbox-group,
+    .declaration-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .checkbox-item input {
+      margin-top: 3px;
+    }
+
+    .section-footer {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #003d78;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .amount-badge {
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--primary);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .payment-box {
+      border-radius: var(--radius);
+      border: 1px dashed var(--accent);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      background: #fffaf0;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 16px;
+      }
+      header h1 {
+        font-size: 1.3rem;
+      }
+      .steps li {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="card">
+      <header>
+        <h1>PGCPAITL – Online Application Form</h1>
+        <h2>Post Graduate Certificate Programme in Artificial Intelligence, Technology & Law</h2>
+        <p>Offered by JNTU-GV in collaboration with DSNLU</p>
+      </header>
+
+      <div class="info-banner">
+        <div class="info-item">
+          <span class="info-label">Application Window</span>
+          <span class="info-value">From 5 December 2025</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Course Commencement</span>
+          <span class="info-value">20 January 2026</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Application Fee</span>
+          <span class="info-value">₹ 1,000 (non-refundable)</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Programme Fee</span>
+          <span class="info-value">₹ 30,000 (payable after provisional admission)</span>
+        </div>
+      </div>
+
+      <ul class="steps">
+        <li class="active"><span>Step 1</span>Personal Details</li>
+        <li><span>Step 2</span>Contact & Communication</li>
+        <li><span>Step 3</span>Academics & Employment</li>
+        <li><span>Step 4</span>Documents & Payment</li>
+      </ul>
+
+      <!-- Adjust action and method as per backend implementation -->
+      <form action="/submit-pgcpaitl-application" method="post" enctype="multipart/form-data">
+        <!-- SECTION 1: PERSONAL DETAILS -->
+        <fieldset>
+          <legend>1. Personal Details</legend>
+          <div class="grid">
+            <div class="form-group">
+              <label for="fullName">Full Name (as per degree certificate)<span class="required">*</span></label>
+              <input type="text" id="fullName" name="fullName" required placeholder="e.g., Dr. B. Tirimula Rao Benala">
+            </div>
+            <div class="form-group">
+              <label for="parentName">Father's / Mother's Name<span class="required">*</span></label>
+              <input type="text" id="parentName" name="parentName" required>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth<span class="required">*</span></label>
+              <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+              <label>Gender<span class="required">*</span></label>
+              <div class="inline">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+                <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="category">Category (for reporting only)<span class="required">*</span></label>
+              <select id="category" name="category" required>
+                <option value="">Select category</option>
+                <option>General</option>
+                <option>SC</option>
+                <option>ST</option>
+                <option>OBC</option>
+                <option>EWS</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nationality">Nationality<span class="required">*</span></label>
+              <select id="nationality" name="nationality" required>
+                <option value="">Select nationality</option>
+                <option selected>Indian</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="aadhaar">Aadhaar Number (optional)</label>
+              <input type="text" id="aadhaar" name="aadhaar" placeholder="XXXX-XXXX-XXXX">
+              <span class="hint">Do not upload Aadhaar if you prefer not to share.</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SECTION 2: CONTACT -->
+        <fieldset>
+          <legend>2. Contact & Communication</legend>
+          <div class="grid">
+            <div class="form-group">
+              <label for="mobile">Mobile Number<span class="required">*</span></label>
+              <input type="tel" id="mobile" name="mobile" required placeholder="10-digit mobile number">
+            </div>
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp Number</label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="If different from mobile">
+              <span class="hint">If same as mobile, you may leave this blank.</span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email ID<span class="required">*</span></label>
+              <input type="email" id="email" name="email" required placeholder="yourname@example.com">
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="form-group">
+              <label for="address">Correspondence Address<span class="required">*</span></label>
+              <textarea id="address" name="address" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="city">City / Town<span class="required">*</span></label>
+              <input type="text" id="city" name="city" required>
+            </div>
+            <div class="form-group">
+              <label for="district">District<span class="required">*</span></label>
+              <input type="text" id="district" name="district" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State / UT<span class="required">*</span></label>
+              <select id="state" name="state" required>
+                <option value="">Select state</option>
+                <option>Andhra Pradesh</option>
+                <option>Telangana</option>
+                <option>Tamil Nadu</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Maharashtra</option>
+                <option>Odisha</option>
+                <option>West Bengal</option>
+                <option>Uttar Pradesh</option>
+                <option>Madhya Pradesh</option>
+                <option>Delhi</option>
+                <!-- Add complete state list as needed -->
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pin">PIN Code<span class="required">*</span></label>
+              <input type="number" id="pin" name="pin" required>
+            </div>
+            <div class="form-group">
+              <label for="country">Country<span class="required">*</span></label>
+              <select id="country" name="country" required>
+                <option value="">Select country</option>
+                <option selected>India</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SECTION 3: ACADEMICS & EMPLOYMENT -->
+        <fieldset>
+          <legend>3. Academic Qualifications</legend>
+          <div class="grid">
+            <div class="form-group">
+              <label for="degreeLevel">Highest Degree Level<span class="required">*</span></label>
+              <select id="degreeLevel" name="degreeLevel" required>
+                <option value="">Select degree</option>
+                <option>B.A.</option>
+                <option>B.Sc.</option>
+                <option>B.Com.</option>
+                <option>B.Tech.</option>
+                <option>LL.B.</option>
+                <option>BBA</option>
+                <option>BCA</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="specialization">Specialization / Branch<span class="required">*</span></label>
+              <input type="text" id="specialization" name="specialization" required>
+            </div>
+            <div class="form-group">
+              <label for="university">University / Institution Name<span class="required">*</span></label>
+              <input type="text" id="university" name="university" required>
+            </div>
+            <div class="form-group">
+              <label for="passingYear">Year of Passing<span class="required">*</span></label>
+              <select id="passingYear" name="passingYear" required>
+                <option value="">Select year</option>
+                <!-- You can adjust the range as needed -->
+                <!-- Example: 1995–2025 -->
+                {% for year in range(1995, 2026) %}
+                <option>{{ year }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="studyMode">Mode of Study<span class="required">*</span></label>
+              <select id="studyMode" name="studyMode" required>
+                <option value="">Select mode</option>
+                <option>Regular</option>
+                <option>Part-time</option>
+                <option>Distance</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="percentage">Percentage / CGPA<span class="required">*</span></label>
+              <input type="text" id="percentage" name="percentage" required placeholder="e.g., 72% or 7.8 / 10">
+              <span class="hint">If CGPA, indicate scale (e.g., 7.8 / 10).</span>
+            </div>
+          </div>
+          <div class="section-footer">
+            You may provide additional qualifications in a separate CV/portfolio upload if desired.
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Employment / Professional Details</legend>
+          <div class="grid">
+            <div class="form-group">
+              <label for="employmentStatus">Current Employment Status<span class="required">*</span></label>
+              <select id="employmentStatus" name="employmentStatus" required>
+                <option value="">Select status</option>
+                <option>Employed</option>
+                <option>Self-Employed</option>
+                <option>Student</option>
+                <option>Not Currently Employed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="organisation">Organisation / Employer (if applicable)</label>
+              <input type="text" id="organisation" name="organisation">
+            </div>
+            <div class="form-group">
+              <label for="designation">Designation / Role</label>
+              <input type="text" id="designation" name="designation">
+            </div>
+            <div class="form-group">
+              <label for="sector">Sector</label>
+              <select id="sector" name="sector">
+                <option value="">Select sector</option>
+                <option>Judiciary</option>
+                <option>Law Firm</option>
+                <option>Corporate</option>
+                <option>Government</option>
+                <option>PSU</option>
+                <option>Police / Enforcement</option>
+                <option>IT / Technology</option>
+                <option>Academia</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="experience">Total Work Experience</label>
+              <select id="experience" name="experience">
+                <option value="">Select experience</option>
+                <option>0–1 years</option>
+                <option>1–3 years</option>
+                <option>3–5 years</option>
+                <option>5–10 years</option>
+                <option>10+ years</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- SECTION 4: SOP, DOCUMENTS & PAYMENT -->
+        <fieldset>
+          <legend>5. Statement of Purpose & Communication</legend>
+          <div class="form-group">
+            <label for="sop">Statement of Purpose – Why do you wish to join PGCPAITL?<span class="required">*</span></label>
+            <textarea id="sop" name="sop" required placeholder="Limit to 300–400 words."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Preferred Communication Mode</label>
+            <div class="inline">
+              <label><input type="checkbox" name="commMode" value="Email" checked> Email</label>
+              <label><input type="checkbox" name="commMode" value="WhatsApp"> WhatsApp</label>
+              <label><input type="checkbox" name="commMode" value="SMS"> SMS</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>6. Upload Documents</legend>
+          <div class="grid">
+            <div class="form-group">
+              <label for="photo">Recent Passport Size Photograph<span class="required">*</span></label>
+              <input type="file" id="photo" name="photo" accept="image/*" required>
+            </div>
+            <div class="form-group">
+              <label for="idProof">ID Proof (Aadhaar / PAN / Passport)<span class="required">*</span></label>
+              <input type="file" id="idProof" name="idProof" accept=".pdf,image/*" required>
+            </div>
+            <div class="form-group">
+              <label for="degreeCert">Degree / Provisional Certificate<span class="required">*</span></label>
+              <input type="file" id="degreeCert" name="degreeCert" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+              <label for="marksheets">UG Mark Sheet (all semesters / consolidated)<span class="required">*</span></label>
+              <input type="file" id="marksheets" name="marksheets" accept=".pdf" required>
+            </div>
+            <div class="form-group">
+              <label for="supportDocs">Supporting Documents (experience, certifications) – Optional</label>
+              <input type="file" id="supportDocs" name="supportDocs" multiple>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>7. Declaration & Application Fee</legend>
+          <div class="declaration-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="dec1" name="declaration[]" value="truth" required>
+              <label for="dec1">I declare that the information furnished above is true and correct to the best of my knowledge. I understand that misrepresentation or suppression of facts may lead to rejection or cancellation of admission.</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="dec2" name="declaration[]" value="rules" required>
+              <label for="dec2">I agree to abide by the rules and regulations of JNTU-GV and DSNLU for the PGCPAITL programme.</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="dec3" name="declaration[]" value="fee" required>
+              <label for="dec3">I understand that the application fee of ₹ 1,000/- is non-refundable.</label>
+            </div>
+          </div>
+
+          <div class="payment-box">
+            <strong>Application Fee:</strong> ₹ 1,000/- (non-refundable)  
+            <br>
+            After clicking “Submit & Proceed to Payment”, you will be redirected to the payment gateway.  
+            On successful payment, an email confirmation with your Application ID will be sent to your registered email address.
+          </div>
+        </fieldset>
+
+        <div class="btn-bar">
+          <button type="reset" class="btn btn-outline">Clear Form</button>
+          <button type="submit" class="btn btn-primary">
+            Submit &amp; Proceed to Payment
+            <span class="amount-badge">₹ 1,000</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
